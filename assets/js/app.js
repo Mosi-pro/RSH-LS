@@ -33,4 +33,19 @@
     document.querySelectorAll('.flash').forEach(function (el) {
         setTimeout(function () { el.style.display = 'none'; }, 6000);
     });
+
+    // Mobiles Nav-Menü (Drawer): öffnen/schließen
+    function setNavOpen(open) {
+        document.body.classList.toggle('nav-open', open);
+    }
+    document.addEventListener('click', function (e) {
+        if (e.target.closest('[data-nav-open]')) {
+            setNavOpen(true);
+        } else if (e.target.closest('[data-nav-close]')) {
+            setNavOpen(false);
+        }
+    });
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') setNavOpen(false);
+    });
 })();

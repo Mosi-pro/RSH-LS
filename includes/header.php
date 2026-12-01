@@ -27,11 +27,15 @@ function nav_active(string $needle, string $currentPath): string
 </head>
 <body class="<?= $isTerminal ? 'terminal-mode' : '' ?>">
 <?php if ($user && !$isTerminal): ?>
+<div class="nav-scrim" data-nav-close></div>
 <div class="app-shell">
     <aside class="sidebar">
         <div class="brand">
             <span class="brand-mark">RSH</span>
             <span class="brand-name">TECHNIK</span>
+            <button type="button" class="nav-close" data-nav-close aria-label="Menü schließen">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
         </div>
         <nav class="nav-main">
             <a href="<?= url('public/dashboard.php') ?>" class="nav-item<?= nav_active('dashboard.php', $currentPath) ?>"><span class="ic">⌂</span> Dashboard</a>
@@ -87,6 +91,9 @@ function nav_active(string $needle, string $currentPath): string
 
     <div class="main-col">
         <header class="topbar">
+            <button type="button" class="nav-toggle" data-nav-open aria-label="Menü öffnen">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+            </button>
             <form class="search-form" action="<?= url('public/search.php') ?>" method="get">
                 <input type="search" name="q" placeholder="Suche: Inventarnr., Gerät, Auftrag, Mitarbeiter …" value="<?= e($_GET['q'] ?? '') ?>">
             </form>
