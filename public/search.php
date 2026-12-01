@@ -51,7 +51,7 @@ require_once __DIR__ . '/../includes/header.php';
 <?php if (mb_strlen($q) < 2): ?>
     <p class="muted">Bitte mindestens 2 Zeichen eingeben.</p>
 <?php elseif (!$devices && !$orders && !$events && !$employees): ?>
-    <div class="empty-state"><div class="es-icon">🔎</div>Keine Treffer gefunden.</div>
+    <div class="empty-state"><div class="es-icon"><?= icon('search') ?></div>Keine Treffer gefunden.</div>
 <?php endif; ?>
 
 <?php if ($devices): ?>

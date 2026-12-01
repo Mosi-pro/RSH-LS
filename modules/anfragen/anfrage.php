@@ -63,7 +63,7 @@ require_once __DIR__ . '/../../includes/header.php';
 
     <div class="btn-row" style="margin-top:16px;">
         <?php if ($orderLink): ?>
-            <a href="<?= url($orderLink) ?>" class="btn btn-primary">Zum Auftrag →</a>
+            <a href="<?= url($orderLink) ?>" class="btn btn-primary">Zum Auftrag <?= icon('chevron-right') ?></a>
         <?php elseif ($request['status'] === 'offen'): ?>
             <a href="<?= url('modules/auftraege/auftrag.php?id=new&from_request=' . $id) ?>" class="btn btn-primary">Auftrag erstellen</a>
             <form method="post" onsubmit="return confirm('Anfrage wirklich ablehnen?');" style="display:inline">
@@ -72,7 +72,7 @@ require_once __DIR__ . '/../../includes/header.php';
                 <button type="submit" class="btn btn-danger">Ablehnen</button>
             </form>
         <?php endif; ?>
-        <a href="<?= url('modules/anfragen/index.php') ?>" class="btn btn-ghost">← Zurück</a>
+        <a href="<?= url('modules/anfragen/index.php') ?>" class="btn btn-ghost"><?= icon('chevron-left') ?> Zurück</a>
     </div>
 </div>
 

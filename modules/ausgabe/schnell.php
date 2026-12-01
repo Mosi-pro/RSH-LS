@@ -163,7 +163,7 @@ require_once __DIR__ . '/../../includes/header.php';
 <div class="terminal-header">
     <div class="t-brand">RSH TECHNIK</div>
     <div class="t-title">SCHNELLAUSGABE</div>
-    <div class="t-status">● <?= count($cartItems) ?> auf der Liste</div>
+    <div class="t-status"><?= icon('dot') ?> <?= count($cartItems) ?> auf der Liste</div>
 </div>
 <?php else: ?>
 <div class="section-head"><h1>Schnellausgabe</h1></div>
@@ -180,7 +180,7 @@ require_once __DIR__ . '/../../includes/header.php';
         <input type="text" id="scan-code" name="code" class="terminal-input" placeholder="RSH-0042" data-autofocus data-scan-target autofocus>
         <button type="submit" class="btn btn-primary btn-block btn-lg">HINZUFÜGEN</button>
         <div class="btn-row" style="margin-top:10px;justify-content:center;">
-            <button type="button" class="btn btn-ghost" data-camera-scan-for="scan-code">📷 Kamera</button>
+            <button type="button" class="btn btn-ghost" data-camera-scan-for="scan-code"><?= icon('camera') ?> Kamera</button>
         </div>
     <?php else: ?>
     <div class="form-grid">
@@ -192,13 +192,13 @@ require_once __DIR__ . '/../../includes/header.php';
     </div>
     <div class="btn-row">
         <button type="submit" class="btn btn-primary btn-sm">Hinzufügen</button>
-        <button type="button" class="btn btn-ghost btn-sm" data-camera-scan-for="scan-code">📷 Kamera</button>
+        <button type="button" class="btn btn-ghost btn-sm" data-camera-scan-for="scan-code"><?= icon('camera') ?> Kamera</button>
     </div>
     <?php endif; ?>
 </form>
 
 <?php if (!$cartItems): ?>
-    <div class="empty-state"><div class="es-icon">▤</div>Noch keine Geräte gescannt.</div>
+    <div class="empty-state"><div class="es-icon"><?= icon('list') ?></div>Noch keine Geräte gescannt.</div>
 <?php else: ?>
 <div class="table-wrap">
     <table>
@@ -243,7 +243,7 @@ require_once __DIR__ . '/../../includes/header.php';
 <?php endif; ?>
 
 <?php if ($terminal): ?>
-<div class="btn-row" style="margin-top:20px;justify-content:center;"><a href="<?= url('terminal/index.php') ?>" class="btn btn-ghost">← Zurück</a></div>
+<div class="btn-row" style="margin-top:20px;justify-content:center;"><a href="<?= url('terminal/index.php') ?>" class="btn btn-ghost"><?= icon('chevron-left') ?> Zurück</a></div>
 <?php endif; ?>
 
 <?php require_once __DIR__ . '/../../includes/footer.php'; ?>

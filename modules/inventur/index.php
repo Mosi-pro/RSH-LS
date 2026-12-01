@@ -77,7 +77,7 @@ require_once __DIR__ . '/../../includes/header.php';
 <?php endif; ?>
 
 <?php if (!$inventories): ?>
-    <div class="empty-state"><div class="es-icon">▤</div>Noch keine Inventur durchgeführt.</div>
+    <div class="empty-state"><div class="es-icon"><?= icon('list') ?></div>Noch keine Inventur durchgeführt.</div>
 <?php else: ?>
 <div class="table-wrap">
     <table>

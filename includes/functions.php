@@ -13,6 +13,44 @@ function e(?string $value): string
     return htmlspecialchars($value ?? '', ENT_QUOTES, 'UTF-8');
 }
 
+/** Gibt ein kleines, konsistentes SVG-Icon zurück (ersetzt die früheren Emoji/Unicode-Symbole). */
+function icon(string $name, string $class = ''): string
+{
+    $paths = [
+        'home'          => '<path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v9a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1v-9"/>',
+        'mail'          => '<path d="M3 6h18v12H3V6Z"/><path d="m3 7 9 6 9-6"/>',
+        'inbox'         => '<path d="M3 12h4l2 3h6l2-3h4"/><path d="M5.5 5h13l2.5 7v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-6l2.5-7Z"/>',
+        'box'           => '<path d="M21 8 12 3 3 8l9 5 9-5Z"/><path d="M3 8v9l9 5 9-5V8M12 13v9"/>',
+        'list'          => '<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4.5 6h.01M4.5 12h.01M4.5 18h.01"/>',
+        'calendar'      => '<rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M8 3v4M16 3v4M3.5 10h17"/>',
+        'swap'          => '<path d="m7 4-4 4 4 4M3 8h12M17 20l4-4-4-4M21 16H9"/>',
+        'check-square'  => '<rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/><path d="m8 12 3 3 5-6"/>',
+        'alert-triangle'=> '<path d="M12 4 2.5 20h19L12 4Z"/><path d="M12 10v4.5M12 17.2h.01"/>',
+        'wrench'        => '<path d="M14.7 6.3a4 4 0 0 0-5.6 4.9L3 17.3 6.7 21l6.1-6.1a4 4 0 0 0 4.9-5.6l-2.6 2.6-2.8-.6-.6-2.8 2.6-2.6Z"/>',
+        'users'         => '<circle cx="9" cy="8" r="3.3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16.2 4.5a3.3 3.3 0 0 1 0 6.4M20 20c0-2.8-2-5.1-4.6-5.8"/>',
+        'bar-chart'     => '<path d="M5 20V10M12 20V4M19 20v-6"/><path d="M3 20h18"/>',
+        'clock'         => '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3.2 2"/>',
+        'settings'      => '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.65 1.65 0 0 0-1.8-.3 1.65 1.65 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.65 1.65 0 0 0-1.1-1.5 1.65 1.65 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.65 1.65 0 0 0 .3-1.8 1.65 1.65 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.65 1.65 0 0 0 1.5-1 1.65 1.65 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.65 1.65 0 0 0 1.8.3H9a1.65 1.65 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.65 1.65 0 0 0 1 1.5 1.65 1.65 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.65 1.65 0 0 0-.3 1.8V9c.2.6.7 1.1 1.5 1.1H21a2 2 0 1 1 0 4h-.1a1.65 1.65 0 0 0-1.5 1Z"/>',
+        'bell'          => '<path d="M18 16v-5a6 6 0 1 0-12 0v5l-1.6 2.4A1 1 0 0 0 5.2 20h13.6a1 1 0 0 0 .8-1.6L18 16Z"/><path d="M10 20a2 2 0 0 0 4 0"/>',
+        'camera'        => '<path d="M4 8h3l1.6-2.4A1 1 0 0 1 9.5 5h5a1 1 0 0 1 .9.6L16 8h4a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13.5" r="3.3"/>',
+        'search'        => '<circle cx="10.8" cy="10.8" r="6.8"/><path d="m20 20-4.3-4.3"/>',
+        'check'         => '<path d="M20 6 9 17l-5-5"/>',
+        'x'             => '<path d="M6 6l12 12M18 6L6 18"/>',
+        'chevron-left'  => '<path d="M15 5 7 12l8 7"/>',
+        'chevron-right' => '<path d="M9 5l8 7-8 7"/>',
+        'download'      => '<path d="M12 4v11m0 0 4-4m-4 4-4-4"/><path d="M5 19.5h14"/>',
+        'undo'          => '<path d="M7 10H3V6"/><path d="M3.5 14A8 8 0 1 0 6 6.3L3 10"/>',
+        'zap'           => '<path d="M12 3 4 14h6l-1 7 9-11h-6l1-7Z"/>',
+        'package'       => '<path d="M21 8 12 3 3 8l9 5 9-5Z"/><path d="M3 8v9l9 5 9-5V8M12 13v9"/>',
+        'dot'           => '<circle cx="12" cy="12" r="5"/>',
+        'hamburger'     => '<path d="M3 6h18M3 12h18M3 18h18"/>',
+    ];
+    $p = $paths[$name] ?? $paths['dot'];
+    $cls = $class !== '' ? ' class="' . e($class) . '"' : '';
+    return '<svg' . $cls . ' viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" '
+        . 'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' . $p . '</svg>';
+}
+
 /** Absolute URL relativ zur Anwendung erzeugen */
 function url(string $path): string
 {

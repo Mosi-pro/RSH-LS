@@ -369,17 +369,17 @@ require_once __DIR__ . '/../../includes/header.php';
     <span class="badge badge-<?= status_class($order['status']) ?>"><?= e(order_status_label($order['status'])) ?></span>
 </div>
 <?php if (!empty($order['request_id'])): ?>
-    <p class="muted small"><a href="<?= url('modules/anfragen/anfrage.php?id=' . (int)$order['request_id']) ?>">← Aus Anfrage erstellt</a></p>
+    <p class="muted small"><a href="<?= url('modules/anfragen/anfrage.php?id=' . (int)$order['request_id']) ?>"><?= icon('chevron-left') ?> Aus Anfrage erstellt</a></p>
 <?php endif; ?>
 
 <div class="tabs">
     <a class="tab <?= $tab === 'uebersicht' ? 'active' : '' ?>" href="<?= url('modules/auftraege/auftrag.php?id=' . (int)$order['id'] . '&tab=uebersicht') ?>">Übersicht</a>
     <a class="tab <?= $tab === 'technik' ? 'active' : '' ?>" href="<?= url('modules/auftraege/auftrag.php?id=' . (int)$order['id'] . '&tab=technik') ?>">Technik (<?= count($items) ?>)</a>
     <a class="tab <?= $tab === 'verlauf' ? 'active' : '' ?>" href="<?= url('modules/auftraege/auftrag.php?id=' . (int)$order['id'] . '&tab=verlauf') ?>">Verlauf</a>
-    <a class="tab" href="<?= url('modules/auftraege/pdf.php?id=' . (int)$order['id']) ?>" target="_blank" rel="noopener">Als PDF ↓</a>
+    <a class="tab" href="<?= url('modules/auftraege/pdf.php?id=' . (int)$order['id']) ?>" target="_blank" rel="noopener">Als PDF <?= icon('download') ?></a>
     <?php if (has_permission('ausgabe_rueckgabe.edit')): ?>
-    <a class="tab" href="<?= url('modules/ausgabe/ausgabe.php?order=' . e($order['order_number'])) ?>">Ausgabe →</a>
-    <a class="tab" href="<?= url('modules/rueckgabe/rueckgabe.php?order=' . e($order['order_number'])) ?>">Rückgabe →</a>
+    <a class="tab" href="<?= url('modules/ausgabe/ausgabe.php?order=' . e($order['order_number'])) ?>">Ausgabe <?= icon('chevron-right') ?></a>
+    <a class="tab" href="<?= url('modules/rueckgabe/rueckgabe.php?order=' . e($order['order_number'])) ?>">Rückgabe <?= icon('chevron-right') ?></a>
     <?php endif; ?>
 </div>
 
@@ -469,7 +469,7 @@ require_once __DIR__ . '/../../includes/header.php';
     <?php endif; ?>
 
     <?php if (!$items): ?>
-        <div class="empty-state"><div class="es-icon">▤</div>Noch keine Technik zusammengestellt.</div>
+        <div class="empty-state"><div class="es-icon"><?= icon('list') ?></div>Noch keine Technik zusammengestellt.</div>
     <?php else: ?>
     <div class="table-wrap">
         <table>

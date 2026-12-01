@@ -50,7 +50,7 @@ require_once __DIR__ . '/../../includes/header.php';
     $upcoming = array_filter($devices, fn($d) => $d['next_maintenance_date'] >= $today);
     ?>
     <?php if (!$devices): ?>
-        <div class="empty-state"><div class="es-icon">⚠</div>Keine Wartungstermine hinterlegt. Im Gerät unter „Wartung“ eintragen.</div>
+        <div class="empty-state"><div class="es-icon"><?= icon('alert-triangle') ?></div>Keine Wartungstermine hinterlegt. Im Gerät unter „Wartung“ eintragen.</div>
     <?php else: ?>
     <div class="table-wrap">
         <table>
@@ -89,7 +89,7 @@ require_once __DIR__ . '/../../includes/header.php';
     </form>
 
     <?php if (!$defects): ?>
-        <div class="empty-state"><div class="es-icon">⚠</div>Keine Defektmeldungen gefunden.</div>
+        <div class="empty-state"><div class="es-icon"><?= icon('alert-triangle') ?></div>Keine Defektmeldungen gefunden.</div>
     <?php else: ?>
     <div class="table-wrap">
         <table>

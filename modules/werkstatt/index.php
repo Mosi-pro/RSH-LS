@@ -76,7 +76,7 @@ require_once __DIR__ . '/../../includes/header.php';
     </div>
     <div class="btn-row">
         <button type="submit" class="btn btn-primary btn-sm">Einbuchen / Weiter</button>
-        <button type="button" class="btn btn-ghost btn-sm" data-camera-scan-for="scan-code">📷 Kamera</button>
+        <button type="button" class="btn btn-ghost btn-sm" data-camera-scan-for="scan-code"><?= icon('camera') ?> Kamera</button>
     </div>
     <p class="small muted">Erstes Scannen nimmt das Gerät in die Reparatur auf. Nochmaliges Scannen desselben
         Geräts öffnet die Auscheck-Seite (Lösung eintragen, Status festlegen).</p>
@@ -84,7 +84,7 @@ require_once __DIR__ . '/../../includes/header.php';
 
 <div class="section-head"><h2>Eingehende Aufträge (<?= count($incoming) ?>)</h2></div>
 <?php if (!$incoming): ?>
-    <div class="empty-state"><div class="es-icon">📥</div>Aktuell liegen keine neu gemeldeten Defekte vor.</div>
+    <div class="empty-state"><div class="es-icon"><?= icon('inbox') ?></div>Aktuell liegen keine neu gemeldeten Defekte vor.</div>
 <?php else: ?>
 <div class="table-wrap">
     <table>
@@ -113,7 +113,7 @@ require_once __DIR__ . '/../../includes/header.php';
 
 <div class="section-head"><h2>Aktuell in der Werkstatt (<?= count($inRepair) ?>)</h2></div>
 <?php if (!$inRepair): ?>
-    <div class="empty-state"><div class="es-icon">🔧</div>Aktuell befindet sich kein Gerät in der Werkstatt.</div>
+    <div class="empty-state"><div class="es-icon"><?= icon('wrench') ?></div>Aktuell befindet sich kein Gerät in der Werkstatt.</div>
 <?php else: ?>
 <div class="table-wrap">
     <table>

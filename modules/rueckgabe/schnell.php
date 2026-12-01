@@ -156,7 +156,7 @@ require_once __DIR__ . '/../../includes/header.php';
     </div>
     <div class="btn-row">
         <button type="submit" class="btn btn-primary btn-sm">Bestätigen</button>
-        <button type="button" class="btn btn-ghost btn-sm" data-camera-scan-for="scan-code">📷 Kamera</button>
+        <button type="button" class="btn btn-ghost btn-sm" data-camera-scan-for="scan-code"><?= icon('camera') ?> Kamera</button>
     </div>
 </form>
 <?php endif; ?>
@@ -180,7 +180,7 @@ require_once __DIR__ . '/../../includes/header.php';
                 <input type="hidden" name="form_action" value="return_item">
                 <?php if ($terminal): ?><input type="hidden" name="terminal" value="1"><?php endif; ?>
                 <input type="hidden" name="device_id" value="<?= (int)$it['device_id'] ?>">
-                <button type="submit" class="btn btn-primary btn-sm">✓ Zurückgenommen</button>
+                <button type="submit" class="btn btn-primary btn-sm"><?= icon('check') ?> Zurückgenommen</button>
             </form>
         </div>
     <?php endif; ?>
@@ -209,7 +209,7 @@ require_once __DIR__ . '/../../includes/header.php';
 </div>
 
 <?php if ($terminal): ?>
-<div class="btn-row" style="margin-top:14px;"><a href="<?= url('terminal/index.php') ?>" class="btn btn-ghost">← Zurück zum Terminal</a></div>
+<div class="btn-row" style="margin-top:14px;"><a href="<?= url('terminal/index.php') ?>" class="btn btn-ghost"><?= icon('chevron-left') ?> Zurück zum Terminal</a></div>
 <?php endif; ?>
 
 <?php require_once __DIR__ . '/../../includes/footer.php'; ?>

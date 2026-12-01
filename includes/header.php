@@ -38,43 +38,43 @@ function nav_active(string $needle, string $currentPath): string
             </button>
         </div>
         <nav class="nav-main">
-            <a href="<?= url('public/dashboard.php') ?>" class="nav-item<?= nav_active('dashboard.php', $currentPath) ?>"><span class="ic">⌂</span> Dashboard</a>
-            <a href="<?= url('modules/anfragen/neu.php') ?>" class="nav-item<?= nav_active('/anfragen/neu.php', $currentPath) ?>"><span class="ic">✉</span> Veranstaltung anfragen</a>
+            <a href="<?= url('public/dashboard.php') ?>" class="nav-item<?= nav_active('dashboard.php', $currentPath) ?>"><span class="ic"><?= icon('home') ?></span> Dashboard</a>
+            <a href="<?= url('modules/anfragen/neu.php') ?>" class="nav-item<?= nav_active('/anfragen/neu.php', $currentPath) ?>"><span class="ic"><?= icon('mail') ?></span> Veranstaltung anfragen</a>
             <?php if (has_permission('auftraege.edit')): ?>
-            <a href="<?= url('modules/anfragen/index.php') ?>" class="nav-item<?= nav_active('/anfragen/index.php', $currentPath) ?>"><span class="ic">📥</span> Anfragen</a>
+            <a href="<?= url('modules/anfragen/index.php') ?>" class="nav-item<?= nav_active('/anfragen/index.php', $currentPath) ?>"><span class="ic"><?= icon('inbox') ?></span> Anfragen</a>
             <?php endif; ?>
             <?php if (has_permission('lager.view')): ?>
-            <a href="<?= url('modules/lager/index.php') ?>" class="nav-item<?= nav_active('/lager/', $currentPath) ?>"><span class="ic">▣</span> Lager</a>
+            <a href="<?= url('modules/lager/index.php') ?>" class="nav-item<?= nav_active('/lager/', $currentPath) ?>"><span class="ic"><?= icon('box') ?></span> Lager</a>
             <?php endif; ?>
             <?php if (has_permission('auftraege.view') || has_permission('auftraege.view_own')): ?>
-            <a href="<?= url('modules/auftraege/index.php') ?>" class="nav-item<?= nav_active('/auftraege/', $currentPath) ?>"><span class="ic">▤</span> Aufträge</a>
+            <a href="<?= url('modules/auftraege/index.php') ?>" class="nav-item<?= nav_active('/auftraege/', $currentPath) ?>"><span class="ic"><?= icon('list') ?></span> Aufträge</a>
             <?php endif; ?>
             <?php if (has_permission('veranstaltungen.view')): ?>
-            <a href="<?= url('modules/veranstaltungen/index.php') ?>" class="nav-item<?= nav_active('/veranstaltungen/', $currentPath) ?>"><span class="ic">◉</span> Veranstaltungen</a>
+            <a href="<?= url('modules/veranstaltungen/index.php') ?>" class="nav-item<?= nav_active('/veranstaltungen/', $currentPath) ?>"><span class="ic"><?= icon('calendar') ?></span> Veranstaltungen</a>
             <?php endif; ?>
             <?php if (has_permission('ausgabe_rueckgabe.edit')): ?>
-            <a href="<?= url('terminal/index.php') ?>" class="nav-item<?= nav_active('/ausgabe/', $currentPath) . nav_active('/rueckgabe/', $currentPath) ?>"><span class="ic">⇄</span> Ausgabe / Rückgabe</a>
+            <a href="<?= url('terminal/index.php') ?>" class="nav-item<?= nav_active('/ausgabe/', $currentPath) . nav_active('/rueckgabe/', $currentPath) ?>"><span class="ic"><?= icon('swap') ?></span> Ausgabe / Rückgabe</a>
             <?php endif; ?>
             <?php if (has_permission('inventur.view')): ?>
-            <a href="<?= url('modules/inventur/index.php') ?>" class="nav-item<?= nav_active('/inventur/', $currentPath) ?>"><span class="ic">▦</span> Inventur</a>
+            <a href="<?= url('modules/inventur/index.php') ?>" class="nav-item<?= nav_active('/inventur/', $currentPath) ?>"><span class="ic"><?= icon('check-square') ?></span> Inventur</a>
             <?php endif; ?>
             <?php if (has_permission('defekte.report')): ?>
-            <a href="<?= url('modules/defekte/index.php') ?>" class="nav-item<?= nav_active('/defekte/', $currentPath) ?>"><span class="ic">⚠</span> Defekte & Wartung</a>
+            <a href="<?= url('modules/defekte/index.php') ?>" class="nav-item<?= nav_active('/defekte/', $currentPath) ?>"><span class="ic"><?= icon('alert-triangle') ?></span> Defekte & Wartung</a>
             <?php endif; ?>
             <?php if (has_permission('werkstatt.access')): ?>
-            <a href="<?= url('modules/werkstatt/index.php') ?>" class="nav-item<?= nav_active('/werkstatt/', $currentPath) ?>"><span class="ic">🔧</span> Werkstatt</a>
+            <a href="<?= url('modules/werkstatt/index.php') ?>" class="nav-item<?= nav_active('/werkstatt/', $currentPath) ?>"><span class="ic"><?= icon('wrench') ?></span> Werkstatt</a>
             <?php endif; ?>
             <?php if (has_permission('mitarbeiter.view')): ?>
-            <a href="<?= url('modules/mitarbeiter/index.php') ?>" class="nav-item<?= nav_active('/mitarbeiter/', $currentPath) ?>"><span class="ic">♙</span> Mitarbeiter</a>
+            <a href="<?= url('modules/mitarbeiter/index.php') ?>" class="nav-item<?= nav_active('/mitarbeiter/', $currentPath) ?>"><span class="ic"><?= icon('users') ?></span> Mitarbeiter</a>
             <?php endif; ?>
             <?php if (has_permission('reports.view')): ?>
-            <a href="<?= url('modules/reports/index.php') ?>" class="nav-item<?= nav_active('/reports/', $currentPath) ?>"><span class="ic">📊</span> Auswertungen</a>
+            <a href="<?= url('modules/reports/index.php') ?>" class="nav-item<?= nav_active('/reports/', $currentPath) ?>"><span class="ic"><?= icon('bar-chart') ?></span> Auswertungen</a>
             <?php endif; ?>
             <?php if (has_permission('historie.view') || is_admin()): ?>
-            <a href="<?= url('modules/historie/index.php') ?>" class="nav-item<?= nav_active('/historie/', $currentPath) ?>"><span class="ic">▥</span> Historie</a>
+            <a href="<?= url('modules/historie/index.php') ?>" class="nav-item<?= nav_active('/historie/', $currentPath) ?>"><span class="ic"><?= icon('clock') ?></span> Historie</a>
             <?php endif; ?>
             <?php if (is_admin()): ?>
-            <a href="<?= url('admin/index.php') ?>" class="nav-item<?= nav_active('/admin/', $currentPath) ?>"><span class="ic">⚙</span> Verwaltung</a>
+            <a href="<?= url('admin/index.php') ?>" class="nav-item<?= nav_active('/admin/', $currentPath) ?>"><span class="ic"><?= icon('settings') ?></span> Verwaltung</a>
             <?php endif; ?>
         </nav>
         <div class="sidebar-footer">
@@ -100,7 +100,7 @@ function nav_active(string $needle, string $currentPath): string
             <div class="topbar-spacer"></div>
             <?php $unread = count_unread_notifications($user['id']); ?>
             <a href="<?= url('public/notifications.php') ?>" class="notif-bell" title="Benachrichtigungen">
-                🔔
+                <?= icon('bell') ?>
                 <?php if ($unread > 0): ?><span class="notif-badge"><?= $unread > 9 ? '9+' : $unread ?></span><?php endif; ?>
             </a>
         </header>

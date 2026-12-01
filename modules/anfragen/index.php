@@ -36,7 +36,7 @@ require_once __DIR__ . '/../../includes/header.php';
 </div>
 
 <?php if (!$requests): ?>
-    <div class="empty-state"><div class="es-icon">📥</div>Keine Anfragen in dieser Ansicht.</div>
+    <div class="empty-state"><div class="es-icon"><?= icon('inbox') ?></div>Keine Anfragen in dieser Ansicht.</div>
 <?php else: ?>
 <div class="table-wrap">
     <table>

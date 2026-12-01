@@ -46,6 +46,7 @@
 
 * { box-sizing: border-box; }
 ::selection { background: var(--accent); color: #fff; }
+svg { vertical-align: -0.14em; flex-shrink: 0; }
 
 html, body {
     margin: 0;

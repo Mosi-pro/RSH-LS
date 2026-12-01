@@ -87,7 +87,7 @@ require_once __DIR__ . '/../../includes/header.php';
 </form>
 
 <?php if (!$devices): ?>
-    <div class="empty-state"><div class="es-icon">▣</div>Keine Geräte gefunden.</div>
+    <div class="empty-state"><div class="es-icon"><?= icon('box') ?></div>Keine Geräte gefunden.</div>
 <?php else: ?>
 <div class="table-wrap">
     <table>

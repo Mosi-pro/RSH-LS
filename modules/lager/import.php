@@ -204,7 +204,7 @@ require_once __DIR__ . '/../../includes/header.php';
 ?>
 <div class="section-head">
     <h1>Geräte aus Excel importieren</h1>
-    <a href="<?= url('modules/lager/index.php') ?>" class="btn btn-ghost btn-sm">← Zurück zum Lager</a>
+    <a href="<?= url('modules/lager/index.php') ?>" class="btn btn-ghost btn-sm"><?= icon('chevron-left') ?> Zurück zum Lager</a>
 </div>
 
 <div class="card card-flat">

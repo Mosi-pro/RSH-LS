@@ -12,8 +12,8 @@ $isTerminal  = isset($_GET['terminal']) || strpos($currentPath, '/terminal/') !=
     </div>
 </div>
 <nav class="bottom-nav">
-    <a href="<?= url('public/dashboard.php') ?>" class="bn-item<?= nav_active('dashboard.php', $currentPath) ? ' active' : '' ?>">⌂<span>Home</span></a>
-    <button type="button" class="bn-item" data-nav-open>☰<span>Menü</span></button>
+    <a href="<?= url('public/dashboard.php') ?>" class="bn-item<?= nav_active('dashboard.php', $currentPath) ? ' active' : '' ?>"><?= icon('home') ?><span>Home</span></a>
+    <button type="button" class="bn-item" data-nav-open><?= icon('hamburger') ?><span>Menü</span></button>
 </nav>
 <?php else: ?>
     </main>

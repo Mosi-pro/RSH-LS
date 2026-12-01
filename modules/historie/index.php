@@ -62,7 +62,7 @@ require_once __DIR__ . '/../../includes/header.php';
 </form>
 
 <?php if (!$entries): ?>
-    <div class="empty-state"><div class="es-icon">▥</div>Keine Einträge gefunden.</div>
+    <div class="empty-state"><div class="es-icon"><?= icon('clock') ?></div>Keine Einträge gefunden.</div>
 <?php else: ?>
 <ul class="timeline">
     <?php foreach ($entries as $h): ?>
@@ -80,10 +80,10 @@ require_once __DIR__ . '/../../includes/header.php';
 
 <div class="btn-row" style="margin-top:16px;">
     <?php if ($page > 1): ?>
-        <a class="btn btn-sm" href="?<?= http_build_query(array_merge($_GET, ['page' => $page - 1])) ?>">← Neuer</a>
+        <a class="btn btn-sm" href="?<?= http_build_query(array_merge($_GET, ['page' => $page - 1])) ?>"><?= icon('chevron-left') ?> Neuer</a>
     <?php endif; ?>
     <?php if ($page * $perPage < $total): ?>
-        <a class="btn btn-sm" href="?<?= http_build_query(array_merge($_GET, ['page' => $page + 1])) ?>">Älter →</a>
+        <a class="btn btn-sm" href="?<?= http_build_query(array_merge($_GET, ['page' => $page + 1])) ?>">Älter <?= icon('chevron-right') ?></a>
     <?php endif; ?>
 </div>
 <?php endif; ?>

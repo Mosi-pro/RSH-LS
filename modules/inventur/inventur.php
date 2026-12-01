@@ -114,7 +114,7 @@ require_once __DIR__ . '/../../includes/header.php';
     </div>
     <div class="btn-row">
         <button type="submit" class="btn btn-primary btn-sm">Als gefunden markieren</button>
-        <button type="button" class="btn btn-ghost btn-sm" data-camera-scan-for="scan-code">📷 Kamera</button>
+        <button type="button" class="btn btn-ghost btn-sm" data-camera-scan-for="scan-code"><?= icon('camera') ?> Kamera</button>
     </div>
 </form>
 

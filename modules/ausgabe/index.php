@@ -28,7 +28,7 @@ require_once __DIR__ . '/../../includes/header.php';
     <button type="submit" class="btn btn-primary btn-block btn-lg">WEITER</button>
 </form>
 <div class="btn-row" style="margin-top:20px;justify-content:center;">
-    <a href="<?= url('terminal/index.php') ?>" class="btn btn-ghost">← Zurück</a>
+    <a href="<?= url('terminal/index.php') ?>" class="btn btn-ghost"><?= icon('chevron-left') ?> Zurück</a>
 </div>
 <?php else: ?>
 <h1>Ausgabe</h1>

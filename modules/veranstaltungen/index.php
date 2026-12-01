@@ -43,7 +43,7 @@ require_once __DIR__ . '/../../includes/header.php';
 </form>
 
 <?php if (!$events): ?>
-    <div class="empty-state"><div class="es-icon">◉</div>Keine Veranstaltungen gefunden.</div>
+    <div class="empty-state"><div class="es-icon"><?= icon('calendar') ?></div>Keine Veranstaltungen gefunden.</div>
 <?php else: ?>
 <div class="table-wrap">
     <table>

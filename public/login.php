@@ -45,7 +45,7 @@ require_once __DIR__ . '/../includes/header.php';
         </form>
 
         <div class="login-alt">
-            <a href="<?= url('modules/anfragen/neu.php') ?>">Veranstaltung anfragen →</a>
+            <a href="<?= url('modules/anfragen/neu.php') ?>">Veranstaltung anfragen <?= icon('chevron-right') ?></a>
         </div>
     </div>
 </div>

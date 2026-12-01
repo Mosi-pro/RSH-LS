@@ -46,7 +46,7 @@ require_once __DIR__ . '/../includes/header.php';
 </div>
 
 <?php if (!$notifications): ?>
-    <div class="empty-state"><div class="es-icon">🔔</div>Keine Benachrichtigungen.</div>
+    <div class="empty-state"><div class="es-icon"><?= icon('bell') ?></div>Keine Benachrichtigungen.</div>
 <?php else: ?>
     <?php foreach ($notifications as $n): ?>
         <a class="notif-item <?= $n['read_at'] ? '' : 'unread' ?>" href="<?= url('public/notifications.php?open=' . (int)$n['id']) ?>">

@@ -149,7 +149,7 @@ require_once __DIR__ . '/../../includes/header.php';
     </div>
     <div class="btn-row">
         <button type="submit" class="btn btn-primary btn-sm">Bestätigen</button>
-        <button type="button" class="btn btn-ghost btn-sm" data-camera-scan-for="scan-code">📷 Kamera</button>
+        <button type="button" class="btn btn-ghost btn-sm" data-camera-scan-for="scan-code"><?= icon('camera') ?> Kamera</button>
     </div>
     <span class="small muted">Für „nicht vollständig“ bitte unten den Button bei dem jeweiligen Gerät nutzen.</span>
 </form>
@@ -176,8 +176,8 @@ require_once __DIR__ . '/../../includes/header.php';
             <input type="hidden" name="device_id" value="<?= (int)$od['device_id'] ?>">
             <div class="field"><label>Was fehlt? (nur bei „nicht vollständig“)</label><input type="text" name="missing_notes" placeholder="z.B. Mikrofonklemme, Tasche, Kabel"></div>
             <div class="btn-row">
-                <button type="submit" name="quality" value="complete" class="btn btn-primary">✓ VOLLSTÄNDIG</button>
-                <button type="submit" name="quality" value="incomplete" class="btn btn-danger">✕ NICHT VOLLSTÄNDIG</button>
+                <button type="submit" name="quality" value="complete" class="btn btn-primary"><?= icon('check') ?> VOLLSTÄNDIG</button>
+                <button type="submit" name="quality" value="incomplete" class="btn btn-danger"><?= icon('x') ?> NICHT VOLLSTÄNDIG</button>
             </div>
         </form>
     <?php else: ?>
@@ -198,7 +198,7 @@ require_once __DIR__ . '/../../includes/header.php';
 </div>
 
 <?php if ($terminal): ?>
-<div class="btn-row" style="margin-top:14px;"><a href="<?= url('terminal/index.php') ?>" class="btn btn-ghost">← Zurück zum Terminal</a></div>
+<div class="btn-row" style="margin-top:14px;"><a href="<?= url('terminal/index.php') ?>" class="btn btn-ghost"><?= icon('chevron-left') ?> Zurück zum Terminal</a></div>
 <?php endif; ?>
 
 <?php require_once __DIR__ . '/../../includes/footer.php'; ?>

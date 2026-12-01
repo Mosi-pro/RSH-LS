@@ -49,7 +49,7 @@ require_once __DIR__ . '/../includes/header.php';
 
 <?php if ($openRequests): ?>
 <div class="card">
-    <h3 class="mt-0">📥 Neue Anfragen (<?= count($openRequests) ?>)</h3>
+    <h3 class="mt-0"><?= icon('inbox') ?> Neue Anfragen (<?= count($openRequests) ?>)</h3>
     <ul class="timeline">
         <?php foreach ($openRequests as $r): ?>
             <li>
@@ -58,7 +58,7 @@ require_once __DIR__ . '/../includes/header.php';
             </li>
         <?php endforeach; ?>
     </ul>
-    <a href="<?= url('modules/anfragen/index.php') ?>" class="btn btn-ghost btn-sm">Alle Anfragen →</a>
+    <a href="<?= url('modules/anfragen/index.php') ?>" class="btn btn-ghost btn-sm">Alle Anfragen <?= icon('chevron-right') ?></a>
 </div>
 <?php endif; ?>
 
@@ -72,7 +72,7 @@ require_once __DIR__ . '/../includes/header.php';
         <div class="btn-row">
             <input type="text" id="dash-scan-code" name="code" placeholder="Inventarnummer, z.B. RSH-0042" data-scan-target style="flex:1;min-width:200px;">
             <button type="submit" class="btn btn-primary btn-sm">Ausbuchen</button>
-            <button type="button" class="btn btn-ghost btn-sm" data-camera-scan-for="dash-scan-code">📷 Kamera</button>
+            <button type="button" class="btn btn-ghost btn-sm" data-camera-scan-for="dash-scan-code"><?= icon('camera') ?> Kamera</button>
         </div>
     </form>
 </div>
@@ -80,7 +80,7 @@ require_once __DIR__ . '/../includes/header.php';
 
 <?php if ($warnings): ?>
 <div class="card">
-    <h3 class="mt-0">⚠ Warnungen (<?= count($warnings) ?>)</h3>
+    <h3 class="mt-0"><?= icon('alert-triangle') ?> Warnungen (<?= count($warnings) ?>)</h3>
     <ul class="timeline">
         <?php foreach ($warnings as $w): ?>
             <li>
@@ -113,11 +113,11 @@ require_once __DIR__ . '/../includes/header.php';
 
 <div class="section-head">
     <h2>Aktuelle Aufträge</h2>
-    <a href="<?= url('modules/auftraege/index.php') ?>" class="btn btn-ghost btn-sm">Alle Aufträge →</a>
+    <a href="<?= url('modules/auftraege/index.php') ?>" class="btn btn-ghost btn-sm">Alle Aufträge <?= icon('chevron-right') ?></a>
 </div>
 
 <?php if (!$recentOrders): ?>
-    <div class="empty-state"><div class="es-icon">▤</div>Keine offenen Aufträge.</div>
+    <div class="empty-state"><div class="es-icon"><?= icon('list') ?></div>Keine offenen Aufträge.</div>
 <?php else: ?>
 <div class="table-wrap">
     <table>
